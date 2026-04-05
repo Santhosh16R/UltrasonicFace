@@ -1,0 +1,29 @@
+# --- Unity Folders to Ignore ---
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]nityConfiguration.gen
+/[Mm]emoryCaptures/
+
+# --- Asset Store Packages ---
+# Usually, you only want to keep the manifest, not the packages themselves
+/[Aa]ssets/AssetStoreTools*
+
+# --- VS/User Specific ---
+.vs/
+.vscode/
+*.csproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svclog
+
+# --- OS Specific ---
+.DS_Store
+Thumbs.db
