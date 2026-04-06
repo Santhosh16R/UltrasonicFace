@@ -8,6 +8,12 @@ public class GalleryImagepicker : MonoBehaviour
 
 
     public RawImage OpennedImage;
+    public Button loadImage,deleteImage;
+
+    private void Start()
+    {
+        deleteImage.gameObject.SetActive(false);
+    }
 
     public void OpenGallery()
     {
@@ -27,10 +33,44 @@ public class GalleryImagepicker : MonoBehaviour
                 }
 
                 // Apply to your UI or Object
-               
-             
+
+                OpennedImage.color = Color.white;
                 if (OpennedImage != null) OpennedImage.texture = texture;
+                loadImage.gameObject.SetActive(false);
+                deleteImage.gameObject.SetActive(true);
             }
         }, "Select an image", "image/*");
+    }
+
+    public void DeleteImage()
+    {
+        loadImage.gameObject.SetActive(true);
+        deleteImage.gameObject.SetActive(false);
+
+        // 1. Get the reference to the existing texture
+        Texture texToDestroy = OpennedImage.texture;
+
+        // 2. Remove the reference from the UI
+        OpennedImage.texture = null;
+
+        // 3. Clean up the memory
+        if (texToDestroy != null)
+        {
+            Destroy(texToDestroy);
+        }
+
+        ChangeHexColor("#1E2126");//darkblue
+    }
+
+
+    public void ChangeHexColor(string hex)
+    {
+        // Ensure the string starts with #
+        if (!hex.StartsWith("#")) hex = "#" + hex;
+
+        if (ColorUtility.TryParseHtmlString(hex, out Color customColor))
+        {
+            OpennedImage.color = customColor;
+        }
     }
 }

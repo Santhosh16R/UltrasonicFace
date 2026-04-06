@@ -1,0 +1,1 @@
+C:\Users\SanthoshRaghav\Documents\Github repos\UltrasonicFace\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\build\intermediates\cxx\RelWithDebInfo\643k4f2j\obj\arm64-v8a
