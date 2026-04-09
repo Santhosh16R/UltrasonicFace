@@ -1,14 +1,18 @@
 using UnityEngine;
 using UnityEngine.UI;
 using System.IO;
+using System.Collections;
 
 public class GalleryImagepicker : MonoBehaviour
 {
-    
+
 
 
     public RawImage OpennedImage;
-    public Button loadImage,deleteImage;
+    public Button loadImage, deleteImage;
+
+    public FetchImageDescription FetchImageDescription;
+    public MaskController MaskController;
 
     private void Start()
     {
@@ -25,7 +29,7 @@ public class GalleryImagepicker : MonoBehaviour
             if (path != null)
             {
                 // Load the image into a Texture2D
-                Texture2D texture = NativeGallery.LoadImageAtPath(path, 1024); // 1024 is better for tablets
+                Texture2D texture = NativeGallery.LoadImageAtPath(path, 512,false); // 1024 is better for tablets
                 if (texture == null)
                 {
                     Debug.LogError("Failed to load texture from " + path);
@@ -33,12 +37,19 @@ public class GalleryImagepicker : MonoBehaviour
                 }
 
                 // Apply to your UI or Object
-
+               
                 OpennedImage.color = Color.white;
+               
                 if (OpennedImage != null) OpennedImage.texture = texture;
+                OpennedImage.SetNativeSize();
+
                 loadImage.gameObject.SetActive(false);
                 deleteImage.gameObject.SetActive(true);
-            }
+
+                //Get image description
+
+                StartCoroutine(PassImagetoAI(texture));
+                }
         }, "Select an image", "image/*");
     }
 
@@ -60,6 +71,8 @@ public class GalleryImagepicker : MonoBehaviour
         }
 
         ChangeHexColor("#1E2126");//darkblue
+
+        MaskController.ClearMask();
     }
 
 
@@ -72,5 +85,13 @@ public class GalleryImagepicker : MonoBehaviour
         {
             OpennedImage.color = customColor;
         }
+    }
+
+
+    IEnumerator PassImagetoAI(Texture2D texture)
+    {
+        yield return new WaitForSeconds(1);
+
+        FetchImageDescription.SendImageToAI(texture);
     }
 }

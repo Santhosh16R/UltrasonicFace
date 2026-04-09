@@ -6,6 +6,7 @@ public class SwipeHeadTurner : MonoBehaviour
     [Header("References")]
     public Image displayImage;
     public Sprite[] sprites;
+    public Material runtimeMaterial;
 
     [Header("Settings")]
     [Tooltip("How many pixels the finger must move to change to the next sprite.")]
@@ -58,6 +59,17 @@ public class SwipeHeadTurner : MonoBehaviour
         if (sprites.Length > 0)
         {
             displayImage.sprite = sprites[currentSpriteIndex];
+            SetFaceTex();
         }
+    }
+
+
+
+    //Change the Facetex
+    public void SetFaceTex()
+    {
+       
+
+        runtimeMaterial.SetTexture("_FaceTex", displayImage.mainTexture);
     }
 }
