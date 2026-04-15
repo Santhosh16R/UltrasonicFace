@@ -5,8 +5,10 @@ public class SwipeHeadTurner : MonoBehaviour
 {
     [Header("References")]
     public Image displayImage;
-    public Sprite[] sprites;
+    //public Sprite[] sprites;
     public Material runtimeMaterial;
+
+    public Texture2D[] faceTex, faceAnatomy;
 
     [Header("Settings")]
     [Tooltip("How many pixels the finger must move to change to the next sprite.")]
@@ -16,9 +18,26 @@ public class SwipeHeadTurner : MonoBehaviour
     private Vector2 touchStartPos;
     private float accumulatedDelta = 0f;
 
+
+    //Scripts
+    public MaskController maskController;
+
     void Update()
     {
         HandleSwipe();
+
+        if (Input.GetKey(KeyCode.I))
+        {
+            UpdateSpriteIndex(1);
+        }
+        else if (Input.GetKey(KeyCode.P))
+        {
+            UpdateSpriteIndex(-1);
+        }
+        else if (Input.GetKey(KeyCode.O))
+        {
+            UpdateSpriteIndex(0);
+        }
     }
 
     void HandleSwipe()
@@ -53,13 +72,17 @@ public class SwipeHeadTurner : MonoBehaviour
     void UpdateSpriteIndex(int direction)
     {
         // Calculate new index and clamp it between 0 and the end of the array
-        currentSpriteIndex = Mathf.Clamp(currentSpriteIndex + direction, 0, sprites.Length - 1);
+        currentSpriteIndex = Mathf.Clamp(currentSpriteIndex + direction, 0, faceTex.Length - 1);
 
         // Update the UI Image
-        if (sprites.Length > 0)
+        if (faceTex.Length > 0)
         {
-            displayImage.sprite = sprites[currentSpriteIndex];
-            SetFaceTex();
+            //displayImage.sprite = sprites[currentSpriteIndex];
+
+            maskController.SwapFacAnatomy(faceTex[currentSpriteIndex], faceAnatomy[currentSpriteIndex], currentSpriteIndex);
+
+            displayImage.SetAllDirty();
+          //  SetFaceTex();
         }
     }
 

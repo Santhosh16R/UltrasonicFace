@@ -13,7 +13,7 @@ public class FetchImageDescription : MonoBehaviour
     // LM Studio default local port is usually 1234
     public string lmStudioEndpoint = "http://192.168.1.XX:1234/v1/chat/completions";
 
-    private string apiKey = "AIzaSyCPwnnDOfvgNg2SlAcx2pMY94G2R8eYwV8";
+    private string apiKey = "AIzaSyA9q8pJ8mfmVeFdMs7adFey-QkPSjexgBM";
 
     // Reference your loading panel in the inspector
     [SerializeField] private GameObject loadingOverlay;
@@ -85,7 +85,7 @@ public class FetchImageDescription : MonoBehaviour
         // 1. Show the loading animation
         if (loadingOverlay != null) loadingOverlay.SetActive(true);
 
-        string modelName = "gemini-2.5-flash";
+        string modelName = "gemini-2.5-flash";//Gemini 3 Flash//gemini-2.5-flash
         string url = $"https://generativelanguage.googleapis.com/v1beta/models/{modelName}:generateContent?key={apiKey}";
 
         byte[] imageBytes = texture.EncodeToPNG();
@@ -149,6 +149,11 @@ public class FetchImageDescription : MonoBehaviour
                     }
                 }
                 // ... etc
+            }
+            else
+            {
+                string rawResponse = request.downloadHandler.text;
+                Debug.Log("failed JSON: " + rawResponse);
             }
         }
     }

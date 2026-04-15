@@ -38,7 +38,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _AnatomyTex:
-        m_Texture: {fileID: 2800000, guid: b479d8a556c79ee4aafa216e12d2845f, type: 3}
+        m_Texture: {fileID: 2800000, guid: f8e3ff160dc206c418ed06a694966b2e, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BaseMap:
@@ -66,7 +66,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _FaceTex:
-        m_Texture: {fileID: 2800000, guid: 562ec171f5f4a6749ada9c0762cf2bba, type: 3}
+        m_Texture: {fileID: 2800000, guid: 46d875b992cf422469a0c00c2e761fad, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
@@ -107,8 +107,8 @@ Material:
     - _AlphaClip: 0
     - _AlphaToMask: 0
     - _AnatomyOffsetX: -0.03
-    - _AnatomyOffsetY: 0.04
-    - _AnatomyOpacity: 0.76
+    - _AnatomyOffsetY: -0.02
+    - _AnatomyOpacity: 0.765
     - _AnatomyScaleX: 1
     - _AnatomyScaleY: 1
     - _Blend: 0
@@ -132,8 +132,8 @@ Material:
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
-    - _MaskPosX: 0.5
-    - _MaskPosY: 0.27
+    - _MaskPosX: 0.631
+    - _MaskPosY: 0.174
     - _MaskScaleX: 0.07
     - _MaskScaleY: 0.1
     - _MaskSize: 0.19
@@ -157,7 +157,7 @@ Material:
     - _WorkflowMode: 1
     - _ZWrite: 1
     m_Colors:
-    - _AnatomyColor: {r: 0.4229263, g: 0.9056604, b: 0.8644886, a: 1}
+    - _AnatomyColor: {r: 1, g: 1, b: 1, a: 1}
     - _AnatomyOffset: {r: -5.05, g: 0.84, b: 0, a: 0}
     - _AnatomyScale: {r: 1, g: 1.42, b: 0, a: 0}
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
