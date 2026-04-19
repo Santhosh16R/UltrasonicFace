@@ -13,7 +13,7 @@ public class FetchImageDescription : MonoBehaviour
     // LM Studio default local port is usually 1234
     public string lmStudioEndpoint = "http://192.168.1.XX:1234/v1/chat/completions";
 
-    private string apiKey = "AIzaSyA9q8pJ8mfmVeFdMs7adFey-QkPSjexgBM";
+    private string apiKey = "AQ.Ab8RN6LsnMFq0qU4WrEp_SF59fk2LHyemLEeQ_uUyed95z5w5Q";
 
     // Reference your loading panel in the inspector
     [SerializeField] private GameObject loadingOverlay;
