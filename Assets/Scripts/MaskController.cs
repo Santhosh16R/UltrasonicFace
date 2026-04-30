@@ -67,8 +67,11 @@ public class MaskController : MonoBehaviour
         // anatomyMat.SetVector("_MaskPos", pos);
 
         maskDisable.GetComponent<Mask>().enabled = false;
-        anatomyMat.SetFloat("_MaskPosX", posX);
-        anatomyMat.SetFloat("_MaskPosY", posY);
+        //anatomyMat.SetFloat("_MaskPosX", posX);
+        //anatomyMat.SetFloat("_MaskPosY", posY);
+
+        anatomyMat.SetFloat("_MaskCenterX", posX);
+        anatomyMat.SetFloat("_MaskCenterY", posY);
 
         maskDisable.GetComponent<Mask>().enabled = true;
     }

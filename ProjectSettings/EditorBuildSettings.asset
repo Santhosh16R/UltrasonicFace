@@ -11,9 +11,12 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/MainWindows.unity
     guid: 61409004b3aad0749a637a7c8952bd50
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Imagedetector.unity
     guid: fd4ce7f8b7f4f4a4498b3e934a85ff34
+  - enabled: 1
+    path: Assets/Scenes/MainWindowsNewUi.unity
+    guid: fcb18db853610024c9cb020750b71db8
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
