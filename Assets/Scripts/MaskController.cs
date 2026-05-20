@@ -47,6 +47,26 @@ public class MaskController : MonoBehaviour
         }
     }
 
+    public void RandomCall()
+    {
+
+        int n = Random.Range(0, 3); // 0,1,2
+
+        if (n == 0)
+        {
+            SetMaskFromAi("chin");
+        }
+        else if (n == 1)
+        {
+            SetMaskFromAi("foreheadright");
+        }
+        else if (n == 2)
+        {
+            SetMaskFromAi("foreheadleft");
+        }
+    }
+
+
     public void SetMaskFromAi(string faceSide)
     {
 
@@ -82,7 +102,7 @@ public class MaskController : MonoBehaviour
     {
         maskDisable.GetComponent<Mask>().enabled = false;
         Vector2 maskPos = new Vector2(1f, 0.27f);
-        SetMaskPosition(1f,0f);
+        SetMaskPosition(1.5f,0f);
         maskDisable.GetComponent<Mask>().enabled = true;
     }
 

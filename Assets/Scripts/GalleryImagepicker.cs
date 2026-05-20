@@ -48,6 +48,8 @@ public class GalleryImagepicker : MonoBehaviour
 
                 //Get image description
 
+                MaskController.RandomCall();
+
                 StartCoroutine(PassImagetoAI(texture));
                 }
         }, "Select an image", "image/*");

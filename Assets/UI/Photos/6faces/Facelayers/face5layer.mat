@@ -49,7 +49,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _FaceTex:
-        m_Texture: {fileID: 2800000, guid: 562ec171f5f4a6749ada9c0762cf2bba, type: 3}
+        m_Texture: {fileID: 2800000, guid: 31af80243ba72764a9c8de8751d425be, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _L1Tex:
@@ -144,11 +144,11 @@ Material:
     - _L5Threshold: 0.75
     - _L5UseTex: 0
     - _MaskCenterX: 0.54
-    - _MaskCenterY: 0.17
+    - _MaskCenterY: 0.162
     - _MaskEdge: 0.131
     - _MaskRadius: 0.16
-    - _MaskRadiusX: 0.069
-    - _MaskRadiusY: 0.076
+    - _MaskRadiusX: 0.336
+    - _MaskRadiusY: 0.259
     - _Metallic: 0
     - _OcclusionStrength: 1
     - _Parallax: 0.005
@@ -156,7 +156,7 @@ Material:
     - _ReceiveShadows: 1
     - _Smoothness: 0.5
     - _SmoothnessTextureChannel: 0
-    - _Softness: 0.363
+    - _Softness: 0.424
     - _SpecularHighlights: 1
     - _SrcBlend: 1
     - _SrcBlendAlpha: 1
